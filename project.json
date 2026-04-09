@@ -1,0 +1,29 @@
+{
+  "overview": "Smart Traffic AI Digital Twin System — a futuristic, hackathon-ready full-stack web app that simulates and optimizes real-time city traffic using AI. Features a 3D city simulation, live traffic dashboard, AI-powered signal optimization, carbon tracking, emergency vehicle routing, and a glassmorphism-styled futuristic UI.",
+  "features": [
+    "Real-time traffic simulation with animated vehicle movement",
+    "AI-optimized traffic signal control (Q-learning simulation)",
+    "3D city grid with Three.js — moving vehicles, traffic lights, heatmaps",
+    "Smart route suggestions with CO2 and congestion estimates",
+    "Carbon emission tracker dashboard with weekly trends",
+    "Emergency vehicle priority routing system",
+    "Admin and user role-based access control",
+    "Live traffic alerts with in-app notifications",
+    "Dark/light mode with glassmorphism design and neon glow accents",
+    "Fully animated UI with Framer Motion and futuristic smart city aesthetic"
+  ],
+  "category": "showcase",
+  "tags": [
+    "traffic",
+    "ai",
+    "simulation",
+    "3d",
+    "dashboard",
+    "smart-city",
+    "digital-twin",
+    "recharts",
+    "three-js",
+    "glassmorphism"
+  ],
+  "last_updated": "2026-04-09T06:43:19.387Z"
+}

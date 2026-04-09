@@ -1,0 +1,146 @@
+// Version: 1.0.0
+type AIOptimizationResult__203995759 =
+  {
+    confidence : Float;
+    intersectionId : IntersectionId__651605831;
+    qValue : Float;
+    recommendedGreenDuration : Nat
+  };
+type AlertId__758494499 = Nat;
+type AlertSeverity__979276980 = {#Critical; #Info; #Warning};
+type AlertType__833839712 =
+  {#Congestion; #Emergency; #Incident; #SignalOverride};
+type Alert__933449413 =
+  {
+    active : Bool;
+    alertType : AlertType__833839712;
+    id : AlertId__758494499;
+    intersectionId : ?IntersectionId__651605831;
+    message : Text;
+    severity : AlertSeverity__979276980;
+    timestamp : Timestamp__301639476
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Direction__568662548 = {#East; #North; #South; #West};
+type EmissionRecord__611853326 =
+  {
+    co2Grams : Float;
+    congestionLevel : Nat;
+    distanceMeters : Float;
+    routeId : RouteId__594135611;
+    timestamp : Timestamp__301639476;
+    vehicleId : VehicleId__963797663
+  };
+type GridPosition__982215629 = {col : Nat; row : Nat};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type IntersectionId__651605831 = Nat;
+type Intersection__1053999490 =
+  {
+    id : IntersectionId__651605831;
+    isPriorityZone : Bool;
+    position : GridPosition__982215629;
+    signal : TrafficSignal__556235157;
+    trafficDensity : Nat;
+    vehicleCount : Nat
+  };
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Role__300349085 = {#Admin; #User};
+type RouteId__594135611 = Nat;
+type Route__369195596 =
+  {
+    co2Grams : Float;
+    congestionLevel : Nat;
+    estimatedTimeSecs : Nat;
+    id : RouteId__594135611;
+    waypoints : [GridPosition__982215629]
+  };
+type SignalOverride__19861539 =
+  {
+    greenDuration : Nat;
+    intersectionId : IntersectionId__651605831;
+    overriddenBy : UserId__158757552
+  };
+type SignalPhase__437310847 = {#Green; #Red; #Yellow};
+type Timestamp__301639476 = Int;
+type TrafficSignal__556235157 =
+  {
+    greenDuration : Nat;
+    intersectionId : IntersectionId__651605831;
+    phase : SignalPhase__437310847;
+    redDuration : Nat;
+    timeInPhase : Nat;
+    yellowDuration : Nat
+  };
+type UserId__158757552 = Principal;
+type VehicleId__963797663 = Nat;
+type VehicleType__599492344 = {#Bus; #Car; #Emergency; #Truck};
+type Vehicle__966038984 =
+  {
+    direction : Direction__568662548;
+    id : VehicleId__963797663;
+    isEmergency : Bool;
+    position : GridPosition__982215629;
+    routeId : ?RouteId__594135611;
+    speed : Nat;
+    vehicleType : VehicleType__599492344
+  };
+actor {
+  stable aiScores :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AIOptimizationResult__203995759]];
+      var elementIndex : Nat__490723111
+    };
+  stable alerts :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Alert__933449413]];
+      var elementIndex : Nat__490723111
+    };
+  stable var emergencyActive : Bool;
+  stable var emergencyRouteId : ?RouteId__594135611;
+  stable emissions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?EmissionRecord__611853326]];
+      var elementIndex : Nat__490723111
+    };
+  stable intersections :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Intersection__1053999490]];
+      var elementIndex : Nat__490723111
+    };
+  stable var nextAlertId : Nat;
+  stable var nextVehicleId : Nat;
+  stable roles :
+    {
+      var root : Node__46230540<UserId__158757552, Role__300349085>;
+      var size : Nat__490723111
+    };
+  stable routes :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Route__369195596]];
+      var elementIndex : Nat__490723111
+    };
+  stable signalOverrides :
+    {
+      var root :
+        Node__46230540<IntersectionId__651605831, SignalOverride__19861539>;
+      var size : Nat__490723111
+    };
+  stable var tick : Nat;
+  stable vehicles :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Vehicle__966038984]];
+      var elementIndex : Nat__490723111
+    }
+};

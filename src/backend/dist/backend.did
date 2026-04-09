@@ -1,0 +1,151 @@
+type VehicleType = 
+ variant {
+   Bus;
+   Car;
+   Emergency;
+   Truck;
+ };
+type VehicleId = nat;
+type Vehicle = 
+ record {
+   direction: Direction;
+   id: VehicleId;
+   isEmergency: bool;
+   position: GridPosition;
+   routeId: opt RouteId;
+   speed: nat;
+   vehicleType: VehicleType;
+ };
+type UserId = principal;
+type TrafficSignal = 
+ record {
+   greenDuration: nat;
+   intersectionId: IntersectionId;
+   phase: SignalPhase;
+   redDuration: nat;
+   timeInPhase: nat;
+   yellowDuration: nat;
+ };
+type Timestamp = int;
+type StateSnapshot = 
+ record {
+   aiScores: vec AIOptimizationResult;
+   alerts: vec Alert;
+   emergencyActive: bool;
+   emergencyRouteId: opt RouteId;
+   intersections: vec Intersection;
+   tick: nat;
+   timestamp: Timestamp;
+   totalCO2Grams: float64;
+   vehicles: vec Vehicle;
+ };
+type SignalPhase = 
+ variant {
+   Green;
+   Red;
+   Yellow;
+ };
+type RouteSuggestionRequest = 
+ record {
+   destination: GridPosition;
+   origin: GridPosition;
+ };
+type RouteSuggestion = 
+ record {
+   rank: nat;
+   route: Route;
+   routeLabel: text;
+ };
+type RouteId = nat;
+type Route = 
+ record {
+   co2Grams: float64;
+   congestionLevel: nat;
+   estimatedTimeSecs: nat;
+   id: RouteId;
+   waypoints: vec GridPosition;
+ };
+type Role = 
+ variant {
+   Admin;
+   User;
+ };
+type IntersectionId = nat;
+type Intersection = 
+ record {
+   id: IntersectionId;
+   isPriorityZone: bool;
+   position: GridPosition;
+   signal: TrafficSignal;
+   trafficDensity: nat;
+   vehicleCount: nat;
+ };
+type GridPosition = 
+ record {
+   col: nat;
+   row: nat;
+ };
+type EmissionRecord = 
+ record {
+   co2Grams: float64;
+   congestionLevel: nat;
+   distanceMeters: float64;
+   routeId: RouteId;
+   timestamp: Timestamp;
+   vehicleId: VehicleId;
+ };
+type Direction = 
+ variant {
+   East;
+   North;
+   South;
+   West;
+ };
+type AlertType = 
+ variant {
+   Congestion;
+   Emergency;
+   Incident;
+   SignalOverride;
+ };
+type AlertSeverity = 
+ variant {
+   Critical;
+   Info;
+   Warning;
+ };
+type AlertId = nat;
+type Alert = 
+ record {
+   active: bool;
+   alertType: AlertType;
+   id: AlertId;
+   intersectionId: opt IntersectionId;
+   message: text;
+   severity: AlertSeverity;
+   timestamp: Timestamp;
+ };
+type AIOptimizationResult = 
+ record {
+   confidence: float64;
+   intersectionId: IntersectionId;
+   qValue: float64;
+   recommendedGreenDuration: nat;
+ };
+service : {
+  activateEmergency: (routeId: RouteId) -> ();
+  claimAdmin: () -> ();
+  deactivateEmergency: () -> ();
+  getAIOptimization: (intersectionId: IntersectionId, trafficDensity: 
+   nat, vehicleCount: nat, currentGreenDuration: nat) ->
+   (AIOptimizationResult) query;
+  getActiveAlerts: () -> (vec Alert) query;
+  getEmissionRecords: (limit: nat) -> (vec EmissionRecord) query;
+  getMyRole: () -> (Role) query;
+  getStateSnapshot: () -> (StateSnapshot) query;
+  getTotalCO2: () -> (float64) query;
+  overrideSignal: (intersectionId: IntersectionId, greenDuration: nat) -> ();
+  setUserRole: (target: UserId, role: Role) -> ();
+  simulationTick: () -> ();
+  suggestRoutes: (req: RouteSuggestionRequest) -> (vec RouteSuggestion) query;
+}
